@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificador de Líneas de Investigación - Trabajo Social</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 50%, #3b82b4 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .contenedor {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .cabecera {
+            background: #fff;
+            border-radius: 14px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+            margin-bottom: 25px;
+        }
+        .cabecera h1 {
+            font-size: 22px;
+            color: #1e3a5f;
+            margin-bottom: 8px;
+        }
+        .cabecera p {
+            color: #555;
+            font-size: 15px;
+        }
+        .seccion {
+            background: #fff;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        }
+        h2 {
+            font-size: 18px;
+            color: #1e3a5f;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        label {
+            display: block;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 14px;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 15px;
+            resize: vertical;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #2c5282;
+        }
+        .boton {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: #fff;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+        .boton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(30, 58, 95, 0.35);
+        }
+        .resultado {
+            background: #f0f9f4;
+            border-left: 4px solid #22c55e;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+        .resultado.mostrar {
+            display: block;
+            animation: aparecer 0.4s ease;
+        }
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .resultado h3 {
+            font-size: 16px;
+            color: #166534;
+            margin-bottom: 12px;
+        }
+        .resultado p {
+            color: #1f2937;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+        .linea-item {
+            padding: 14px;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 3px solid #3b82b4;
+            transition: background 0.2s;
+        }
+        .linea-item:hover {
+            background: #f0f7fc;
+        }
+        .linea-item strong {
+            color: #1e3a5f;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+        .linea-item p {
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .etiqueta {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-right: 8px;
+            margin-bottom: 10px;
+        }
+        .vacio {
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <!-- Cabecera -->
+    <div class="cabecera">
+        <h1>🏛️ UNIVERSIDAD NACIONAL DEL ALTIPLANO — PUNO</h1>
+        <p>Clasificador de Líneas de Investigación — Carrera Profesional de Trabajo Social</p>
+    </div>
+
+    <!-- Entrada de Tema -->
+    <div class="seccion">
+        <h2>🔍 Ingresa tu Tema de Tesis</h2>
+        <label for="tema">Escribe o pega aquí el título de tu proyecto de investigación:</label>
+        <textarea id="tema" placeholder="Ejemplo: Participación comunitaria, identidad cultural y desarrollo local en el distrito de Yunguyo, 2026"></textarea>
+        <button class="boton" onclick="clasificar()">🚀 Clasificar Línea de Investigación</button>
+
+        <!-- Resultado -->
+        <div class="resultado" id="cajaResultado">
+            <h3>✅ Resultado de Clasificación</h3>
+            <p><strong>📌 Tema:</strong> <span id="temaIngresado" class="vacio">—</span></p>
+            <p><strong>✅ Línea Principal:</strong> <span id="lineaPrincipal" class="vacio">—</span></p>
+            <p><strong>📝 Justificación:</strong> <span id="justificacion" class="vacio">—</span></p>
+        </div>
+    </div>
+
+    <!-- Líneas Disponibles -->
+    <div class="seccion">
+        <h2>📖 Líneas de Investigación Disponibles</h2>
+
+        <div class="linea-item">
+            <strong>📚 Línea 1 — Desarrollo Curricular</strong>
+            <p>Enfoques y propuestas curriculares, modelos pedagógicos, escenarios de aprendizaje y competencias, formación y comunidad académica.</p>
+        </div>
+
+        <div class="linea-item">
+            <strong>🌱 Línea 2 — Desarrollo Humano y Calidad de Vida</strong>
+            <p>Gerencia social y redes sociales, problemas y políticas sociales, desarrollo nacional, regional y local, pobreza y vida cotidiana.</p>
+        </div>
+
+        <div class="linea-item">
+            <strong>📐 Línea 3 — Construcción Disciplinar</strong>
+            <p>Epistemología, producción teórica y paradigmas emergentes, métodos y metodologías de intervención, identidad, inter y transdisciplinariedad.</p>
+        </div>
+
+        <div class="linea-item">
+            <strong>❤️ Línea 4 — Familia</strong>
+            <p>Realidades, cambio y dinámicas de intervención.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function clasificar() {
+    const tema = document.getElementById('tema').value.trim().toLowerCase();
+    const cajaResultado = document.getElementById('cajaResultado');
+    const temaIngresado = document.getElementById('temaIngresado');
+    const lineaPrincipal = document.getElementById('lineaPrincipal');
+    const justificacion = document.getElementById('justificacion');
+
+    if (!tema) {
+        alert('Por favor, ingresa tu tema de tesis primero ✏️');
+        return;
+    }
+
+    let linea = '';
+    let justif = '';
+
+    // Palabras clave por línea
+    const palabrasLinea1 = ['currícul', 'educación', 'pedagóg', 'aprendizaj', 'formación', 'competencias', 'enseñanza', 'escuela', 'académico'];
+    const palabrasLinea2 = ['desarrollo', 'comunidad', 'local', 'regional', 'calidad de vida', 'política social', 'pobreza', 'redes social', 'participación', 'identidad cultural', 'bienestar', 'territorio', 'yunguyo', 'puno', 'comunitaria', 'gestión social'];
+    const palabrasLinea3 = ['teoría', 'epistemología', 'método', 'metodología', 'intervención', 'disciplin', 'paradigma', 'ciencia'];
+    const palabrasLinea4 = ['familia', 'familiar', 'padres', 'hijos', 'hogar', 'infancia', 'adolescencia', 'matrimonio', 'parentesco'];
+
+    const contiene = (palabras) => palabras.some(palabra => tema.includes(palabra));
+
+    if (contiene(palabrasLinea2)) {
+        linea = '🌱 Desarrollo Humano y Calidad de Vida';
+        justif = 'El tema aborda dimensiones del desarrollo local, participación comunitaria, identidad cultural y bienestar social, los cuales constituyen los ejes centrales de esta línea de investigación. Se enfoca en el bienestar de la población y los procesos de desarrollo territorial con pertinencia cultural.';
+    } else if (contiene(palabrasLinea4)) {
+        linea = '❤️ Familia';
+        justif = 'El estudio centra su atención en la dinámica, estructura o intervención con grupos familiares, correspondiendo al objeto de estudio de esta línea de investigación.';
+    } else if (contiene(palabrasLinea1)) {
+        linea = '📚 Desarrollo Curricular';
+        justif = 'El tema se orienta hacia procesos educativos, formativos o pedagógicos, los cuales son abordados desde esta línea de investigación.';
+    } else if (contiene(palabrasLinea3)) {
+        linea = '📐 Construcción Disciplinar';
+        justif = 'El trabajo plantea reflexiones teóricas, metodológicas o epistemológicas propias del desarrollo y consolidación de la disciplina del Trabajo Social.';
+    } else {
+        linea = '🌱 Desarrollo Humano y Calidad de Vida';
+        justif = 'El tema se vincula con aspectos sociales y comunitarios que se enmarcan en el campo de estudio del desarrollo humano y la calidad de vida. Se recomienda consultar con su asesor para confirmar la asignación definitiva.';
+    }
+
+    // Mostrar resultados
+    temaIngresado.textContent = document.getElementById('tema').value;
+    lineaPrincipal.textContent = linea;
+    justificacion.textContent = justif;
+    cajaResultado.classList.add('mostrar');
+    
+    // Scroll suave al resultado
+    cajaResultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+
+</body>
+</html>
